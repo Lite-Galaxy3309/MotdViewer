@@ -1,0 +1,11 @@
+﻿# Normalize line endings so the repo is consistent across Windows/Linux checkouts.
+* text=auto eol=lf
+
+*.ps1   text eol=crlf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+*.sln   text eol=crlf
+*.ico   binary
+*.png   binary
+*.zip   binary
+*.exe   binary
