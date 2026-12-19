@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="MotdViewer.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:MotdViewer.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="32,24,32,24" Spacing="18">
+            <StackPanel.ChildrenTransitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromVerticalOffset="32" IsStaggeringEnabled="True" />
+                </TransitionCollection>
+            </StackPanel.ChildrenTransitions>
+            <StackPanel Spacing="4">
+                <TextBlock Style="{StaticResource PageTitleTextBlockStyle}" Text="设置" />
+                <TextBlock Style="{StaticResource PageSubtitleTextBlockStyle}" Text="调整查询行为与 MOTD 的显示方式。" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="16">
+                    <TextBlock Style="{StaticResource CardTitleTextBlockStyle}" Text="查询" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="超时时间（秒）" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="连接与读取状态数据的上限。"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <NumberBox
+                            x:Name="TimeoutBox"
+                            Grid.Column="1"
+                            Width="140"
+                            Maximum="60"
+                            Minimum="1"
+                            SpinButtonPlacementMode="Compact"
+                            ValueChanged="TimeoutBox_ValueChanged" />
+                    </Grid>
+
+                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="使用 SRV 记录" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="按 _minecraft._tcp 查找服务器真实端口（未显式填写端口时生效）。"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            x:Name="SrvToggle"
+                            Grid.Column="1"
+                            IsOn="True"
+                            OffContent=""
+                            OnContent=""
+                            Toggled="SrvToggle_Toggled" />
+                    </Grid>
+
+                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="旧版 Ping 回退" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="现代握手失败时尝试 1.6 及更早版本的查询协议。"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            x:Name="LegacyToggle"
+                            Grid.Column="1"
+                            IsOn="True"
+                            OffContent=""
+                            OnContent=""
+                            Toggled="LegacyToggle_Toggled" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="16">
+                    <TextBlock Style="{StaticResource CardTitleTextBlockStyle}" Text="显示" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="MOTD 字号" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="较大的字号更接近游戏内服务器列表的观感。"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <Slider
+                            x:Name="FontSizeSlider"
+                            Grid.Column="1"
+                            Width="220"
+                            IsThumbToolTipEnabled="True"
+                            Maximum="40"
+                            Minimum="12"
+                            StepFrequency="1"
+                            ValueChanged="FontSizeSlider_ValueChanged" />
+                    </Grid>
+
+                    <Border Height="1" Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="动画混淆文字（§k）" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="关闭后，§k 文字会以原样显示。"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            x:Name="ObfuscationToggle"
+                            Grid.Column="1"
+                            IsOn="True"
+                            OffContent=""
+                            OnContent=""
+                            Toggled="ObfuscationToggle_Toggled" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="8">
+                    <TextBlock Style="{StaticResource CardTitleTextBlockStyle}" Text="数据" />
+                    <TextBlock
+                        x:Name="SettingsPathText"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        IsTextSelectionEnabled="True"
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Click="OpenSettingsFolder_Click" Content="打开设置文件夹" />
+                        <Button Click="Reset_Click" Content="恢复默认设置" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

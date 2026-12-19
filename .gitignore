@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+*.suo
+.vscode/
+
+# Workspace-local NuGet cache (development speed only, safe to delete)
+.nuget/
+
+# Publish output (dist/ holds the built portable release, kept out of git)
+publish/
+dist/
+
+# Asset preview rendered by tools/make-icon.ps1
+src/MotdViewer/Assets/app-preview.png
